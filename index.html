@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的网站</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-home"></i>
+                <span>我的网站</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-page="movies">
+                    <i class="fas fa-film"></i>
+                    <span>电影网站</span>
+                </button>
+                <button class="nav-btn" data-page="liked">
+                    <i class="fas fa-heart"></i>
+                    <span>已喜欢</span>
+                </button>
+                <button class="nav-btn" data-page="favorites">
+                    <i class="fas fa-bookmark"></i>
+                    <span>已收藏</span>
+                </button>
+                <button class="nav-btn" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>个人简介</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 电影页面 -->
+    <div id="movies-page">
+        <section class="banner">
+        <div class="banner-content">
+            <h1>探索光影世界，发现精彩故事</h1>
+            <p>精选全球优质影片，为您呈现视觉盛宴</p>
+        </div>
+    </section>
+    <main>
+        <section class="category-section">
+            <div class="category-header">
+                <h2>分类浏览</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索电影...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <nav class="category-nav">
+                <button class="category-btn active" data-category="全部">全部</button>
+                <button class="category-btn" data-category="动作">动作</button>
+                <button class="category-btn" data-category="喜剧">喜剧</button>
+                <button class="category-btn" data-category="科幻">科幻</button>
+                <button class="category-btn" data-category="悬疑">悬疑</button>
+                <button class="category-btn" data-category="爱情">爱情</button>
+                <button class="category-btn" data-category="动画">动画</button>
+                <button class="category-btn" data-category="剧情">剧情</button>
+            </nav>
+        </section>
+        <section class="movies-section">
+            <h2>新片上映</h2>
+            <div class="movies-grid" id="newMoviesGrid">
+            </div>
+        </section>
+        <section class="movies-section">
+            <h2>高分推荐</h2>
+            <div class="movies-grid" id="topMoviesGrid">
+            </div>
+        </section>
+    </main>
+    </div> <!-- 结束电影页面 -->
+
+    <!-- 已喜欢电影页面 -->
+    <div id="liked-page" style="display: none;">
+        <main>
+            <section class="movies-section">
+                <h2>我喜欢的电影</h2>
+                <div class="movies-grid" id="likedMoviesGrid">
+                </div>
+                <div id="likedEmpty" style="display: none; text-align: center; padding: 40px;">
+                    <i class="fas fa-heart" style="font-size: 4rem; color: #ff6b35; margin-bottom: 20px;"></i>
+                    <p style="color: #888; font-size: 1.2rem;">还没有喜欢的电影</p>
+                    <p style="color: #666;">点击电影详情页的"喜欢"按钮添加</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 已收藏电影页面 -->
+    <div id="favorites-page" style="display: none;">
+        <main>
+            <section class="movies-section">
+                <h2>我收藏的电影</h2>
+                <div class="movies-grid" id="favoritesMoviesGrid">
+                </div>
+                <div id="favoritesEmpty" style="display: none; text-align: center; padding: 40px;">
+                    <i class="fas fa-bookmark" style="font-size: 4rem; color: #4ecdc4; margin-bottom: 20px;"></i>
+                    <p style="color: #888; font-size: 1.2rem;">还没有收藏的电影</p>
+                    <p style="color: #666;">点击电影详情页的"收藏"按钮添加</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 个人简介页面 -->
+    <div id="profile-page" style="display: none;">
+        <div class="profile-container">
+            <!-- 个人信息卡片 -->
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h1 class="profile-name">郑斌</h1>
+                <p class="profile-tagline">大二学生 | 人工智能技术应用</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>福州软件职业技术学院</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>15759914755</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-qq"></i>
+                        <span>QQ: 1306599754</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 个人简介 -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <i class="fas fa-user"></i>
+                    <h2>个人简介</h2>
+                </div>
+                <div class="section-content">
+                    <p>我是郑斌，目前就读于福州软件职业技术学院人工智能技术应用专业，现为大二学生。我对人工智能领域充满浓厚兴趣，尤其热衷于机器学习和深度学习技术。在校期间，我积极参加各类技术竞赛和实践项目，致力于将理论知识转化为实际应用，不断提升自己的专业技能。</p>
+                </div>
+            </div>
+
+            <!-- 教育经历 -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>教育经历</h2>
+                </div>
+                <div class="section-content">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024 - 2027（预计）</div>
+                        <div class="timeline-content">
+                            <h3>福州软件职业技术学院</h3>
+                            <p class="timeline-subtitle">人工智能技术应用专业 | 大二</p>
+                            <p>系统学习了Python编程、数据结构、机器学习、深度学习、神经网络等专业课程，认真完成每一次作业和课程实践，努力提升专业技能。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 专业技能 -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <i class="fas fa-code"></i>
+                    <h2>专业技能</h2>
+                </div>
+                <div class="section-content">
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-html5"></i>
+                            </div>
+                            <div class="skill-name">HTML5</div>
+                            <div class="skill-level">
+                                <div class="skill-bar" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-css3-alt"></i>
+                            </div>
+                            <div class="skill-name">CSS3</div>
+                            <div class="skill-level">
+                                <div class="skill-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-js-square"></i>
+                            </div>
+                            <div class="skill-name">JavaScript</div>
+                            <div class="skill-level">
+                                <div class="skill-bar" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="skill-name">MySQL</div>
+                            <div class="skill-level">
+                                <div class="skill-bar" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <div class="skill-name">Python</div>
+                            <div class="skill-level">
+                                <div class="skill-bar" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-git-alt"></i>
+                            </div>
+                            <div class="skill-name">Git</div>
+                            <div class="skill-level">
+                                <div class="skill-bar" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 兴趣爱好 -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <i class="fas fa-heart"></i>
+                    <h2>兴趣爱好</h2>
+                </div>
+                <div class="section-content">
+                    <div class="hobbies-list">
+                        <div class="hobby-item">
+                            <i class="fas fa-brain"></i>
+                            <span>AI技术研究</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-code"></i>
+                            <span>编程开发</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>数据分析</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-robot"></i>
+                            <span>机器人技术</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-film"></i>
+                            <span>科幻电影</span>
+                        </div>
+                        <div class="hobby-item">
+                            <i class="fas fa-music"></i>
+                            <span>轻音乐</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 未来规划 -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <i class="fas fa-eye"></i>
+                    <h2>未来规划</h2>
+                </div>
+                <div class="section-content">
+                    <p><strong>短期目标：</strong>认真完成剩下的学业，学好每一门专业课，多参加一些实践项目，积累经验。</p>
+                    <p><strong>中期目标：</strong>毕业后找一份和专业相关的工作，在工作中继续学习，提升自己的技术能力。</p>
+                    <p><strong>长期目标：</strong>希望能在AI领域稳定发展，做一些有实际价值的项目，实现自己的价值。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 我的网站</p>
+    </footer>
+
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-poster">
+                    <img id="modalPoster" src="" alt="电影海报">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle">电影标题</h2>
+                    <div class="modal-meta">
+                        <span class="rating"><i class="fas fa-star"></i> <span id="modalRating">0</span></span>
+                        <span class="year" id="modalYear">年份</span>
+                        <span class="duration" id="modalDuration">时长</span>
+                        <span class="category" id="modalCategory">分类</span>
+                    </div>
+                    <div class="modal-detail">
+                        <p class="detail-item"><i class="fas fa-film"></i> <span id="modalDirector">导演</span></p>
+                    </div>
+                    <div class="movie-tags" id="movieTags"></div>
+                    <p class="synopsis" id="modalSynopsis">电影简介</p>
+                    <div class="modal-actions">
+                        <button class="action-btn watch-btn" id="watchBtn">
+                            <i class="fas fa-play"></i>
+                            <span>立即观看</span>
+                        </button>
+                        <button class="action-btn like-btn" id="likeBtn">
+                            <i class="far fa-heart"></i>
+                            <span>喜欢</span>
+                        </button>
+                        <button class="action-btn favorite-btn" id="favoriteBtn">
+                            <i class="far fa-bookmark"></i>
+                            <span>收藏</span>
+                        </button>
+                    </div>
+                    <div class="modal-toast" id="modalToast"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
